@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No-Net Guru</title>
+<style>
+body{font-family:sans-serif;margin:20px;background:#111;color:#fff}
+input{width:100%;padding:14px;font-size:18px;border-radius:10px;border:0}
+.card{background:#222;padding:15px;margin-top:12px;border-radius:10px}
+h1{margin-bottom:5px}
+</style>
+</head>
+<body>
+<h1>No-Net Guru</h1>
+<p>Search offline. Try: india, water, sun</p>
+<input id="q" placeholder="Search..." oninput="search()">
+<div id="out"></div>
+<script>
+const data=[
+{t:"India",b:"India is a country in South Asia. Capital is New Delhi."},
+{t:"Water",b:"Water is H2O. It covers most of Earth and is needed for life."},
+{t:"Sun",b:"The Sun is a star. Earth revolves around the Sun in 365 days."},
+{t:"Karnataka",b:"Karnataka is a state in India. Capital is Bengaluru."},
+{t:"Photosynthesis",b:"Plants make food using sunlight, water and carbon dioxide."}
+];
+function search(){
+let q=document.getElementById('q').value.toLowerCase();
+let r=data.filter(x=>(x.t+x.b).toLowerCase().includes(q));
+document.getElementById('out').innerHTML=r.map(x=>`<div class="card"><h3>${x.t}</h3><p>${x.b}</p></div>`).join('')||'<p>No result offline</p>';
+}
+search();
+</script>
+</body>
+</html>
